@@ -30,6 +30,7 @@ const GAMES = en
   ? { pikachu: 'Pikachu', 'dao-vang': 'Gold Miner', 'do-min': 'Minesweeper', 'bau-cua': 'Bau Cua', 'co-caro': 'Gomoku', 'noi-4': 'Connect 4', 'ban-tau': 'Battleship', snake: 'Snake', bantumi: 'Bantumi', pairs: 'Pairs', logic: 'Logic', 'rapid-roll': 'Rapid Roll', 'space-impact': 'Space Impact', bounce: 'Bounce', 'o-an-quan': 'O An Quan', 'co-ganh': 'Co Ganh', 'co-tuong': 'Xiangqi', loto: 'Lo To' }
   : { pikachu: 'Pikachu', 'dao-vang': 'Đào Vàng', 'do-min': 'Dò mìn', 'bau-cua': 'Bầu cua', 'co-caro': 'Cờ caro', 'noi-4': 'Nối 4', 'ban-tau': 'Bắn tàu', snake: 'Rắn săn mồi', bantumi: 'Bantumi', pairs: 'Lật hình', logic: 'Logic', 'rapid-roll': 'Rapid Roll', 'space-impact': 'Space Impact', bounce: 'Bounce', 'o-an-quan': 'Ô ăn quan', 'co-ganh': 'Cờ gánh', 'co-tuong': 'Cờ tướng', loto: 'Lô tô' };
 GAMES['undercover'] = t('Ai là gián điệp', 'Undercover');
+GAMES.lifeline = t('Vật cứu mạng', 'Lifeline');
 Object.assign(GAMES, { '2048': '2048', tetris: t('Xếp gạch', 'Tetris'), sudoku: 'Sudoku' });
 const MODES = en
   ? { coop: 'Co-op', race: 'Race', team: 'Team 2v2', versus: 'Gold rush', solo: 'Solo', rotate: 'Rotating dealer', house: 'Bot dealer', pvp: 'PvP', bot: 'Vs bot', multi: 'Multiplayer' }
@@ -43,6 +44,7 @@ const SCORE = {
   loto: (v) => t(`${v} số đã dò`, `${v} marked`),
   sudoku: mmss,
   'undercover': (v) => t(`${v} điểm`, `${v} points`),
+  lifeline: (v) => t(`${v} điểm`, `${v} points`),
 };
 const scoreText = (game, v) => (SCORE[game] ?? String)(v);
 // "level" mỗi game mang nghĩa khác nhau.
@@ -53,6 +55,7 @@ const LEVEL = { 'do-min': () => '', 'bau-cua': (l) => t(` · ${l} ván`, ` · ${
   sudoku: (l) => ` · ${SUDOKU_LEVELS[l - 1] ?? l}`,
   tetris: (l) => ` · ${TETRIS_LEVELS[l - 1] ?? l}` };
 LEVEL['undercover'] = () => '';
+LEVEL.lifeline = () => '';
 const levelText = (game, l) => (LEVEL[game] ?? ((x) => t(` · màn ${x}`, ` · level ${x}`)))(l);
 
 const ago = (at) => {

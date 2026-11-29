@@ -20,6 +20,7 @@ import pikachu from './application/games/pikachu.js';
 import loto from './application/games/loto.js';
 import soi from './application/games/soi.js';
 import undercover from './application/games/gian-diep.js';
+import lifeline from './application/games/lifeline.js';
 
 export { SpyAi } from './adapters/spy-ai.js';
 import { generateRoomAi } from './adapters/room-ai.js';
@@ -27,7 +28,7 @@ export { http as default } from './adapters/http.js';
 export { Top } from './adapters/top.js';
 
 // /api/nk/<game>/room/CODE -> DO "<game>:<CODE>" (ngoài game Nokia còn Ô ăn quan, Cờ gánh, Cờ tướng, Lô tô, Sói: class này là phòng dùng chung).
-export const NOKIA_GAMES = { snake, bantumi, pairs, logic, 'rapid-roll': rapidRoll, 'space-impact': spaceImpact, bounce, 'o-an-quan': oAnQuan, 'co-ganh': coGanh, 'co-tuong': coTuong, loto, soi, undercover };
+export const NOKIA_GAMES = { snake, bantumi, pairs, logic, 'rapid-roll': rapidRoll, 'space-impact': spaceImpact, bounce, 'o-an-quan': oAnQuan, 'co-ganh': coGanh, 'co-tuong': coTuong, loto, soi, undercover, lifeline };
 export class NokiaRoom extends gameRoom(NOKIA_GAMES) {
   generateSpyAi(topic, deviceId, guestId, packId) { return generateRoomAi(this, topic, deviceId, guestId, packId); }
 }

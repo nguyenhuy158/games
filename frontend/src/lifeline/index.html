@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-en="Lifeline">Vật cứu mạng</title>
+  <script src="/theme.js"></script>
+  <script type="module" src="/sidebar.js"></script>
+  <link rel="icon" href="/logos/lifeline.svg">
+  <link rel="stylesheet" href="/ui-kit.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1><img src="/logos/lifeline.svg" alt=""><span data-en="Lifeline">Vật cứu mạng</span></h1>
+      <button id="help" type="button" data-en-title="How to play" title="Cách chơi"><i data-icon="info"></i><span data-en="How to play">Cách chơi</span></button>
+    </header>
+    <section id="home" class="panel">
+      <label for="name" data-en="Your name">Tên của bạn</label>
+      <input id="name" maxlength="20" autocomplete="off">
+      <button id="create" class="primary" type="button" data-en="Create room">Tạo phòng</button>
+      <form id="join">
+        <input id="code" maxlength="4" autocomplete="off" placeholder="Mã phòng" data-en-placeholder="Room code" aria-label="Mã phòng" data-en-aria-label="Room code">
+        <button id="joinButton" type="submit" data-en="Join">Vào phòng</button>
+      </form>
+    </section>
+    <section id="room" class="panel" hidden>
+      <div class="room-tools">
+        <button id="leave" type="button" data-en="Leave">Rời phòng</button>
+        <button id="invite" type="button" title="Mời bạn" data-en-title="Invite friends"><i data-icon="qr-code"></i><span id="roomCode"></span></button>
+        <span id="conn" class="dot" aria-hidden="true"></span>
+      </div>
+      <div class="arena">
+        <p id="status" role="status"></p>
+        <div id="display" aria-hidden="true"><img src="/logos/lifeline.svg" alt=""></div>
+        <button id="action" class="primary" type="button" hidden></button>
+        <p id="result" hidden></p>
+      </div>
+      <ul id="players" aria-label="Người chơi" data-en-aria-label="Players"></ul>
+      <div id="settings" hidden>
+        <label for="limit" data-en="Count up to">Đếm đến</label>
+        <select id="limit"></select>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
