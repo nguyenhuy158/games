@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ui-bg); color: var(--ui-fg); }
+.shell { width: min(100%, 540px); height: 100dvh; margin: auto; padding: 16px; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; }
+.shell [hidden] { display: none; }
+header { display: flex; align-items: center; gap: 8px; flex: none; }
+header img { width: 36px; }
+h1 { flex: 1; font-size: clamp(19px, 4.5vw, 27px); }
+h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
+h1, h2, p { margin: 0; }
+#help .ic { width: 18px; height: 18px; }
+.panel { display: grid; gap: 12px; padding: 16px; min-height: 0; overflow: auto; background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 16px; }
+button, textarea { min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; color: inherit; background: var(--ui-surface-muted); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); }
+textarea { resize: vertical; }
+button { cursor: pointer; overflow-wrap: anywhere; }
+:where(button, textarea):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.primary { background: var(--ui-primary); color: var(--ui-primary-fg); font-weight: 700; }
+#nameHint { color: var(--ui-fg-muted); font-size: .875rem; }
+#error { color: var(--ui-danger-strong); }
+#status { color: var(--ui-primary); }
+#instruction { color: var(--ui-fg-muted); }
+#players, #actions { display: grid; gap: 8px; padding: 2px; }
+#players { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#players [aria-disabled="true"] { background: var(--ui-primary-soft); color: var(--ui-primary); font-weight: 700; cursor: default; }
+@media (max-width: 400px) { #help span { display: none; } }
+@media (max-width: 1023px) {
+  .shell { height: calc(100dvh - var(--mobile-game-header-height, 0px)); }
+  html:has(.mobile-game-header) .shell > header { display: none; }
+}

@@ -28,6 +28,7 @@ const GROUPS = [
     ['/dao-vang/', 'dao-vang', 'Đào Vàng', 'Gold Miner'], ['/loto/', 'loto', 'Lô tô', 'Lo To'], ['/soi/', 'soi', 'Sói', 'Werewolf'],
     ['/undercover/', 'undercover', 'Ai là gián điệp', 'Undercover'],
     ['/eye-contact/', 'eye-contact', 'Ánh mắt ta chạm nhau', 'Eye Contact'],
+    ['/hot-potato/', 'hot-potato', 'Ném lựu đạn', 'Hot Potato'],
   ] },
   { icon: 'puzzle', vi: 'Giải đố & một mình', en: 'Puzzles & solo', games: [
     ['/2048/', '2048', '2048', '2048'], ['/tetris/', 'tetris', 'Xếp gạch', 'Tetris'], ['/sudoku/', 'sudoku', 'Sudoku', 'Sudoku'],
