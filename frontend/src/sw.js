@@ -1,9 +1,10 @@
 // Network-first: có mạng thì luôn lấy bản mới (deploy lên là thấy ngay),
 // mất mạng thì trả bản đã cache để app vẫn mở được. /api/* không cache.
-const CACHE = 'games-v78';
+const CACHE = 'games-v79';
 const CORE = [
   '/lifeline/', '/lifeline/index.html', '/lifeline/game.js', '/lifeline/style.css', '/shared/games/lifeline/logic.js', '/logos/lifeline.svg',
   '/card-icons-v2/lifeline.webp', '/covers-v2/lifeline.webp',
+  '/hot-potato/', '/hot-potato/index.html', '/hot-potato/game.js', '/hot-potato/style.css', '/shared/games/hot-potato/logic.js', '/card-icons-v2/hot-potato.webp',
   '/eye-contact/', '/eye-contact/index.html', '/eye-contact/game.js', '/eye-contact/style.css', '/shared/games/eye-contact/logic.js', '/card-icons-v2/eye-contact.webp',
   '/ui-kit.css', '/ui/feedback.css', '/ui/feedback.mjs', '/ui/notifications.js', '/ui/listbox.mjs', '/sidebar.js', '/logos/hub-192.png', '/theme.js', '/sound.js', '/account.js',
   '/', '/index.html', '/player-avatar.js', '/me.js', '/history.js', '/icons.js', '/panel.js', '/panel.css', '/invite.js', '/nozoom.js', '/bfcache.js', '/public-switch.js', '/room-client.js', '/replay.js', '/shared/tape.js', '/help.js', '/phong/', '/phong/index.html', '/phong/phong.js', '/i18n.js', '/names.js', '/dom.js', '/vendor/qrcode.mjs', '/manifest.webmanifest', '/pwa-192.png', '/favicon-v2-16.png', '/favicon-v2-32.png', '/apple-touch-icon.png',

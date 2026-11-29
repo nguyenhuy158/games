@@ -29,6 +29,7 @@ const GROUPS = [
     ['/undercover/', 'undercover', 'Ai là gián điệp', 'Undercover'],
     ['/lifeline/', 'lifeline', 'Vật cứu mạng', 'Lifeline'],
     ['/eye-contact/', 'eye-contact', 'Ánh mắt ta chạm nhau', 'Eye Contact'],
+    ['/hot-potato/', 'hot-potato', 'Ném lựu đạn', 'Hot Potato'],
   ] },
   { icon: 'puzzle', vi: 'Giải đố & một mình', en: 'Puzzles & solo', games: [
     ['/2048/', '2048', '2048', '2048'], ['/tetris/', 'tetris', 'Xếp gạch', 'Tetris'], ['/sudoku/', 'sudoku', 'Sudoku', 'Sudoku'],

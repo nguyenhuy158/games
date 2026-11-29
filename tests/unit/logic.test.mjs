@@ -148,3 +148,4 @@ await import('./rapid-roll-frame.test.mjs');
 await import('./qrcode-coverage.test.mjs');
 await import('./lifeline.test.mjs');
 await import('./eye-contact.test.mjs');
+await import('./hot-potato.test.mjs');
