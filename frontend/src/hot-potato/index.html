@@ -28,7 +28,13 @@
       <h2 id="status" tabindex="-1" aria-live="polite"></h2>
       <p id="instruction" data-en="Tap the name of the person receiving the prop. The timer is hidden.">Chạm tên người nhận đạo cụ. Đồng hồ đếm ngược được giấu.</p>
       <div id="players"></div>
-      <div id="actions" hidden>
+    </section>
+    <section class="panel" id="result" aria-labelledby="resultTitle" hidden>
+      <div class="result-message" role="status">
+        <h2 id="resultTitle" tabindex="-1" data-en="Time’s up!">Hết giờ!</h2>
+        <p id="resultPlayer"></p>
+      </div>
+      <div id="actions">
         <button class="primary" id="again" type="button" data-en="Play another round">Chơi vòng mới</button>
         <button id="edit" type="button" data-en="Edit players">Sửa danh sách người chơi</button>
       </div>

@@ -26,3 +26,19 @@ button { cursor: pointer; overflow-wrap: anywhere; }
   .shell { height: calc(100dvh - var(--mobile-game-header-height, 0px)); }
   html:has(.mobile-game-header) .shell > header { display: none; }
 }
+#result {
+  border-color: var(--ui-danger-strong);
+  text-align: center;
+}
+.result-message {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-height: clamp(160px, 34dvh, 280px);
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--ui-danger-soft);
+  color: var(--ui-danger-strong);
+}
+#resultTitle { font-size: clamp(2.5rem, 10vw, 4rem); line-height: 1.05; }
+#resultPlayer { color: var(--ui-fg); font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
