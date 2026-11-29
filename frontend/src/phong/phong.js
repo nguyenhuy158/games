@@ -13,6 +13,7 @@ const GAMES = {
   logic: ['Logic', 'Logic'], 'rapid-roll': ['Rapid Roll', 'Rapid Roll'], 'space-impact': ['Space Impact', 'Space Impact'], bounce: ['Bounce', 'Bounce'],
   loto: ['Lô tô', 'Lo To'],
   undercover: ['Ai là gián điệp', 'Undercover'],
+  lifeline: ['Vật cứu mạng', 'Lifeline'],
 };
 const title = (g) => (GAMES[g] ? GAMES[g][en ? 1 : 0] : g);
 let filter = new URLSearchParams(location.search).get('game') || '';
