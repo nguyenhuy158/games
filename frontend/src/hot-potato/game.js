@@ -2,6 +2,7 @@ import { MAX_NAME_LENGTH, MAX_PLAYERS, MIN_PLAYERS, pass, startRound } from '/sh
 import { el } from '../dom.js';
 import { mountHelp } from '../help.js';
 import { t } from '../i18n.js';
+import { isSoundOn } from '../sound.js';
 
 const byId = (id) => document.getElementById(id);
 const setup = byId('setup');
@@ -10,8 +11,14 @@ const error = byId('error');
 const game = byId('game');
 const status = byId('status');
 const playerList = byId('players');
-const instruction = byId('instruction');
-const actions = byId('actions');
+const result = byId('result');
+const resultTitle = byId('resultTitle');
+const resultPlayer = byId('resultPlayer');
+const ALARM_FREQUENCIES = [660, 880, 660];
+const ALARM_NOTE_SECONDS = 0.17;
+const ALARM_NOTE_SPACING_SECONDS = 0.24;
+const ALARM_VOLUME = 0.18;
+let audio;
 let players = [];
 let buttons = [];
 let round;
@@ -29,23 +36,48 @@ function showHolder() {
   }
 }
 
+function prepareAlarm() {
+  if (!globalThis.AudioContext) return;
+  audio ??= new AudioContext();
+  if (audio.state === 'suspended') audio.resume().catch(() => {});
+}
+
+function playAlarm() {
+  if (!isSoundOn() || audio?.state !== 'running') return;
+  const now = audio.currentTime;
+  for (const [index, frequency] of ALARM_FREQUENCIES.entries()) {
+    const start = now + index * ALARM_NOTE_SPACING_SECONDS;
+    const stop = start + ALARM_NOTE_SECONDS;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.frequency.value = frequency;
+    volume.gain.setValueAtTime(0, start);
+    volume.gain.linearRampToValueAtTime(ALARM_VOLUME, start + 0.015);
+    volume.gain.linearRampToValueAtTime(0, stop);
+    tone.connect(volume);
+    volume.connect(audio.destination);
+    tone.addEventListener('ended', () => volume.disconnect(), { once: true });
+    tone.start(start);
+    tone.stop(stop);
+  }
+}
+
 function finishRound() {
   const name = players[round.holder];
-  status.textContent = t(`Hết giờ! ${name} nhận thử thách.`, `Time’s up! ${name} gets the challenge.`);
-  instruction.hidden = true;
-  playerList.hidden = true;
-  actions.hidden = false;
-  if (!document.querySelector('dialog[open]')) status.focus();
+  resultPlayer.textContent = t(`${name} nhận thử thách.`, `${name} gets the challenge.`);
+  game.hidden = true;
+  result.hidden = false;
+  if (!document.querySelector('dialog[open]')) resultTitle.focus();
+  playAlarm();
 }
 
 function playRound() {
+  prepareAlarm();
   const now = performance.now();
   round = startRound(players.length, now);
   setup.hidden = true;
+  result.hidden = true;
   game.hidden = false;
-  instruction.hidden = false;
-  playerList.hidden = false;
-  actions.hidden = true;
   showHolder();
   status.focus();
   setTimeout(finishRound, round.endsAt - now);
@@ -83,7 +115,7 @@ setup.addEventListener('submit', (event) => {
 
 byId('again').addEventListener('click', playRound);
 byId('edit').addEventListener('click', () => {
-  game.hidden = true;
+  result.hidden = true;
   setup.hidden = false;
   names.focus();
 });
@@ -97,7 +129,7 @@ mountHelp({
       play: [
         'Cả nhóm ngồi thành vòng tròn và nhập tên trên một màn hình chung. Có thể dùng một quả bóng mềm làm đạo cụ.',
         'Game chọn ngẫu nhiên người giữ đầu tiên và giấu thời gian đếm ngược từ 10 đến 60 giây.',
-        'Mỗi lần chuyền, chạm tên người nhận. Khi hết giờ, người đang giữ nhận một thử thách vui do cả nhóm chọn.',
+        'Mỗi lần chuyền, chạm tên người nhận. Khi có tín hiệu hết giờ, người đang giữ nhận một thử thách vui do cả nhóm chọn.',
       ],
     },
     en: {
@@ -105,7 +137,7 @@ mountHelp({
       play: [
         'Sit in a circle and enter everyone’s name on a shared screen. A soft ball makes a good prop.',
         'The game picks the first holder at random and starts a hidden countdown of 10 to 60 seconds.',
-        'Each time the prop is passed, tap the recipient’s name. When time runs out, the holder gets a fun challenge chosen by the group.',
+        'Each time the prop is passed, tap the recipient’s name. When time is up, the holder gets a fun challenge chosen by the group.',
       ],
     },
   },
