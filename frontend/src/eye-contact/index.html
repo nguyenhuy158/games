@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-en="Eye Contact">Ánh mắt ta chạm nhau</title>
+  <script src="/theme.js"></script>
+  <script type="module" src="/sidebar.js"></script>
+  <link rel="icon" type="image/webp" sizes="96x96" href="/card-icons-v2/eye-contact.webp">
+  <link rel="stylesheet" href="/ui-kit.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <img src="/card-icons-v2/eye-contact.webp" alt="">
+      <h1 data-en="Eye Contact">Ánh mắt ta chạm nhau</h1>
+      <button id="help" type="button"><i data-icon="info"></i><span data-en="How to play">Cách chơi</span></button>
+    </header>
+    <form class="panel" id="setup">
+      <label for="names" data-en="Player names, one per line">Tên người chơi, mỗi người một dòng</label>
+      <textarea id="names" rows="4" required spellcheck="false" aria-describedby="nameHint"></textarea>
+      <p id="nameHint"></p>
+      <p id="error" role="alert" hidden></p>
+      <button class="primary" data-en="Start round">Bắt đầu vòng</button>
+    </form>
+    <section class="panel" id="round" hidden>
+      <p id="progress"></p>
+      <h2 id="turn" tabindex="-1"></h2>
+      <button class="primary" id="ready" type="button" data-en="I'm ready">Mình đã sẵn sàng</button>
+      <div id="choices" hidden></div>
+    </section>
+    <section class="panel" id="results" hidden>
+      <h2 id="resultTitle" tabindex="-1" data-en="Who made eye contact?">Ai đã chạm mắt nhau?</h2>
+      <p id="resultNote"></p>
+      <ul id="pairs"></ul>
+      <button class="primary" id="again" type="button" data-en="Play another round">Chơi vòng mới</button>
+      <button id="edit" type="button" data-en="Edit players">Sửa danh sách người chơi</button>
+    </section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

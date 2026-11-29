@@ -27,6 +27,7 @@ const GROUPS = [
     ['/pikachu/', 'pikachu', 'Pikachu nối thú', 'Pikachu Onet'], ['/do-min/', 'do-min', 'Dò mìn', 'Minesweeper'], ['/bau-cua/', 'bau-cua', 'Bầu cua', 'Bau Cua'],
     ['/dao-vang/', 'dao-vang', 'Đào Vàng', 'Gold Miner'], ['/loto/', 'loto', 'Lô tô', 'Lo To'], ['/soi/', 'soi', 'Sói', 'Werewolf'],
     ['/undercover/', 'undercover', 'Ai là gián điệp', 'Undercover'],
+    ['/eye-contact/', 'eye-contact', 'Ánh mắt ta chạm nhau', 'Eye Contact'],
   ] },
   { icon: 'puzzle', vi: 'Giải đố & một mình', en: 'Puzzles & solo', games: [
     ['/2048/', '2048', '2048', '2048'], ['/tetris/', 'tetris', 'Xếp gạch', 'Tetris'], ['/sudoku/', 'sudoku', 'Sudoku', 'Sudoku'],
