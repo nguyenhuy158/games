@@ -1,6 +1,6 @@
 // Network-first: có mạng thì luôn lấy bản mới (deploy lên là thấy ngay),
 // mất mạng thì trả bản đã cache để app vẫn mở được. /api/* không cache.
-const CACHE = 'games-v80';
+const CACHE = 'games-v81';
 const CORE = [
   '/lifeline/', '/lifeline/index.html', '/lifeline/game.js', '/lifeline/style.css', '/shared/games/lifeline/logic.js', '/logos/lifeline.svg',
   '/card-icons-v2/lifeline.webp', '/covers-v2/lifeline.webp',
