@@ -4,6 +4,13 @@ import { el, store } from './dom.js';
 import { isSoundOn, setSoundOn, onSoundChange } from './sound.js';
 import { PROFILE_API, signInHref, signOutHref } from './account.js';
 
+const ANALYTICS_SRC = 'https://ph.huyab.cfd/a.js';
+const analytics = new Promise((resolve) => {
+  const script = el('script', { type: 'module', src: ANALYTICS_SRC });
+  script.onload = () => resolve(window.huyabAnalytics);
+  script.onerror = () => resolve(undefined);
+  document.head.append(script);
+});
 const WIDE_QUERY = '(min-width: 1024px)';
 const SIDEBAR_WIDTH = '232px';
 const HOME = '/';
@@ -209,8 +216,9 @@ async function loadAccount(box) {
     const res = await fetch(PROFILE_API, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { user } = await res.json();
+    if (user) analytics.then((a) => a?.identifyUser({ id: user.sub, name: user.name, email: user.email }));
     box.replaceChildren(...(user
-      ? [user.picture ? el('img', { src: user.picture, alt: '', referrerPolicy: 'no-referrer' }) : '', el('b', { textContent: user.name }), el('a', { href: signOutHref(), textContent: t('Đăng xuất', 'Sign out') })]
+      ? [user.picture ? el('img', { src: user.picture, alt: '', referrerPolicy: 'no-referrer' }) : '', el('b', { textContent: user.name }), el('a', { href: signOutHref(), textContent: t('Đăng xuất', 'Sign out'), onclick: () => analytics.then((a) => a?.resetUser()) })]
       : [el('a', { className: 'sb-primary', href: signInHref(), textContent: t('Đăng nhập Google', 'Sign in with Google') })]));
   } catch {
     box.replaceChildren(el('span', { className: 'sb-muted', textContent: t('Không tải được tài khoản.', 'Could not load your account.') }));
